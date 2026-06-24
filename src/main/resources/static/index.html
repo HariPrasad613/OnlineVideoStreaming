@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Streaming</title>
+    <style>
+        
+        .fullscreen-btn {
+            padding: 10px;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            background-color: #f8a21f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .fullscreen-btn:active {
+            background-color: #e57c00; 
+        }
+
+        video {
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+    <script>
+    
+        function loadVideo(event) {
+            var videoPlayer = document.getElementById("videoPlayer");
+            var file = event.target.files[0];
+            var videoUrl = URL.createObjectURL(file);
+            videoPlayer.src = videoUrl;
+        }
+
+        function fullScreenVideo() {
+            var video = document.getElementById("videoPlayer");
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            } else if (video.mozRequestFullScreen) { 
+                video.mozRequestFullScreen();
+            } else if (video.webkitRequestFullscreen) {
+                video.webkitRequestFullscreen();
+            } else if (video.msRequestFullscreen) { 
+                video.msRequestFullscreen();
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Video Streaming Player</h2>
+
+    <input type="file" accept="video/*" onchange="loadVideo(event)" />
+
+    <br><br>
+
+    <video id="videoPlayer" width="640" height="360" controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <br><br>
+
+    <!-- Full-Screen Button (Square) -->
+    <button class="fullscreen-btn" onclick="fullScreenVideo()">🔲</button>
+</body>
+</html>
